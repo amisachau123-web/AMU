@@ -1,1 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tharu Cultural Foods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sal:#12301f; --sal2:#1c4530; --rice:#f4f1e8; --mud:#6b3f26; --turmeric:#e0a512; --chili:#b8321f; --ink:#1b1a17; --soft:#e7e1d0;
+  --display:'Rozha One',Georgia,serif; --body:'Mukta','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--rice);color:var(--ink);line-height:1.65;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15}
 
+/* Tharu wall-art style border: dots and zigzag */
+.zig{height:16px;background:
+  linear-gradient(135deg,var(--turmeric) 25%,transparent 25%) -8px 0/16px 16px,
+  linear-gradient(225deg,var(--turmeric) 25%,transparent 25%) -8px 0/16px 16px,
+  linear-gradient(315deg,var(--turmeric) 25%,transparent 25%) 0 0/16px 16px,
+  linear-gradient(45deg,var(--turmeric) 25%,transparent 25%) 0 0/16px 16px;background-color:var(--chili)}
+.dots{background-image:radial-gradient(rgba(224,165,18,.28) 2px,transparent 2.5px);background-size:26px 26px}
+
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:var(--sal);color:var(--rice);box-shadow:0 2px 0 var(--turmeric)}
+nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:var(--display);font-size:1.3rem;text-decoration:none;color:var(--turmeric)}
+nav ul{display:flex;gap:22px;list-style:none}
+nav ul a{text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 2px;border-bottom:2px solid transparent}
+nav ul a:hover,nav ul a.on{border-color:var(--turmeric)}
+#burger{display:none;background:none;border:2px solid var(--turmeric);color:var(--turmeric);padding:4px 11px;font-size:1.2rem;border-radius:6px;cursor:pointer}
+
+/* HERO */
+.hero{background:var(--sal);color:var(--rice);padding:84px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.5vw,5rem);color:var(--rice)}
+.hero p{max-width:52ch;margin:20px 0 28px;font-size:1.1rem;color:#d9dfd0}
+.btn{display:inline-block;background:var(--turmeric);color:var(--ink);font-weight:700;padding:12px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{background:#f1b92b}
+.btn.ghost{background:transparent;color:var(--rice);border:2px solid var(--rice);margin-left:10px}
+.plate{aspect-ratio:1;border-radius:50%;background:var(--mud);border:10px solid var(--turmeric);position:relative;display:grid;place-items:center;box-shadow:0 0 0 14px var(--sal2)}
+.plate::before{content:"";position:absolute;inset:16px;border-radius:50%;border:3px dashed rgba(244,241,232,.5)}
+.plate span{font-size:min(30vw,9rem);filter:drop-shadow(0 6px 0 rgba(0,0,0,.25));animation:steam 4s ease-in-out infinite}
+@keyframes steam{50%{transform:translateY(-8px) rotate(-3deg)}}
+.facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(244,241,232,.25);font-size:.95rem;color:#cfd8c6}
+.facts b{display:block;font-family:var(--display);font-size:1.5rem;color:var(--turmeric);font-weight:400}
+
+/* SECTIONS */
+section{padding:84px 0}
+.head{max-width:640px;margin-bottom:38px}
+.head h2{font-size:clamp(2rem,4vw,3rem);color:var(--sal)}
+.head p{margin-top:12px;color:#4a4739}
+.dark{background:var(--sal);color:var(--rice)}
+.dark .head h2{color:var(--turmeric)}.dark .head p{color:#cfd8c6}
+
+/* FOOD */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.tab{font:600 .95rem var(--body);padding:8px 20px;border-radius:999px;border:2px solid var(--sal);background:transparent;color:var(--sal);cursor:pointer}
+.tab.on,.tab:hover{background:var(--sal);color:var(--turmeric)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:4px 22px 4px 22px;padding:24px;cursor:pointer;position:relative;transition:transform .2s,box-shadow .2s;box-shadow:5px 5px 0 var(--turmeric);text-align:left;font:inherit;color:inherit}
+.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--chili)}
+.card .ic{font-size:2.4rem;display:block;margin-bottom:8px}
+.card h3{font-size:1.3rem;color:var(--sal);margin-bottom:6px}
+.card p{font-size:.95rem;color:#4a4739}
+.tag{display:inline-block;margin-top:12px;font-size:.8rem;font-weight:700;color:var(--chili)}
+.card.hide{display:none}
+
+/* Dhikri feature */
+.dhikri{background:var(--soft)}
+.dhikri .row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dhikri .t{background:var(--sal);color:var(--rice);padding:26px;border-radius:18px;border-bottom:8px solid var(--turmeric)}
+.dhikri .t h3{color:var(--turmeric);font-size:1.3rem;margin:6px 0 8px}
+.dhikri .t p{font-size:.95rem;color:#d3dccb}
+.dhikri .big{font-size:2.4rem}
+.dhikri .intro{max-width:70ch;margin-bottom:30px}
+
+/* Culture lists */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.panel{border:2px solid var(--turmeric);border-radius:16px;padding:26px;background:rgba(255,255,255,.04)}
+.panel h3{color:var(--turmeric);font-size:1.5rem;margin-bottom:14px}
+.panel li{list-style:none;padding:10px 0;border-top:1px dashed rgba(244,241,232,.25)}
+.panel li:first-of-type{border-top:0}
+.panel li b{color:var(--rice)}
+.panel li span{display:block;font-size:.93rem;color:#cdd6c4}
+.light .panel{border-color:var(--sal);background:#fff}
+.light .panel h3{color:var(--sal)}
+.light .panel li{border-color:#ccc4ac}.light .panel li b{color:var(--ink)}.light .panel li span{color:#4a4739}
+
+/* festivals */
+.fest{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.fest div{padding:22px;background:var(--sal2);border-left:6px solid var(--turmeric);border-radius:0 14px 14px 0}
+.fest h3{color:var(--turmeric);font-size:1.2rem;margin-bottom:4px}
+.fest p{font-size:.93rem;color:#d3dccb}
+.fest em{font-style:normal;font-size:.82rem;color:var(--turmeric);font-weight:700}
+
+/* Modal */
+#modal{position:fixed;inset:0;background:rgba(10,20,14,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+#modal.open{display:flex}
+.box{background:var(--rice);max-width:520px;width:100%;border-radius:6px 28px 6px 28px;border:4px solid var(--turmeric);padding:34px;position:relative;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.box .ic{font-size:3rem}
+.box h3{font-size:1.9rem;color:var(--sal);margin:4px 0 4px}
+.box .k{color:var(--chili);font-weight:700;margin-bottom:12px}
+.box button.x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:2rem;cursor:pointer;color:var(--ink)}
+
+footer{background:var(--ink);color:#c9c5b6;padding:40px 0;text-align:center;font-size:.95rem}
+footer b{color:var(--turmeric);font-family:var(--display);font-weight:400;font-size:1.4rem;display:block;margin-bottom:6px}
+.reveal-on .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal-on .rv.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:1fr}.plate{max-width:280px;margin:auto}
+  .dhikri .row{grid-template-columns:1fr}
+  #burger{display:block}
+  nav ul{display:none;position:absolute;top:62px;left:0;right:0;background:var(--sal);flex-direction:column;padding:16px 22px;gap:12px}
+  nav ul.open{display:flex}
+  section{padding:60px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><nav>
+    <a class="logo" href="#top">Tharu Cultural Foods</a>
+    <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul id="menu">
+      <li><a href="#dhikri">Dhikri</a></li>
+      <li><a href="#foods">Foods &amp; Drinks</a></li>
+      <li><a href="#attire">Attire &amp; Jewellery</a></li>
+      <li><a href="#home">Household</a></li>
+      <li><a href="#festivals">Festivals</a></li>
+    </ul>
+  </nav></div>
+</header>
+
+<main id="top">
+<div class="hero dots">
+  <div class="wrap">
+    <div>
+      <h1>Tharu Cultural Foods</h1>
+      <p>The Tharu are the indigenous people of Nepal's Terai, living between the Himalayan foothills and the river plains. Their kitchen runs on rice, river fish, forest greens and fermented drinks. Their clothes, silver and woven baskets are as much a part of the story.</p>
+      <a class="btn" href="#dhikri">Start with Dhikri</a><a class="btn ghost" href="#foods">All dishes</a>
+      <div class="facts">
+        <div><b>Terai</b>Dang, Bardiya, Banke, Chitwan, Kailali</div>
+        <div><b>2nd largest</b>among Nepal's ethnic groups</div>
+        <div><b>Maghi</b>the Tharu new year</div>
+      </div>
+    </div>
+    <div class="plate" aria-hidden="true"><span>🥟</span></div>
+  </div>
+</div>
+<div class="zig"></div>
+
+<!-- DHIKRI -->
+<section id="dhikri" class="dhikri">
+  <div class="wrap">
+    <div class="head"><h2>Dhikri, the dish Tharus celebrate with</h2></div>
+    <p class="intro rv">Dhikri is a steamed dumpling made from rice flour dough. Families make it for Maghi, Atwari and special guests. It is often served with sukeko maccha ko chatni, aaluko achar or a spicy tomato chutney. Three popular kinds:</p>
+    <div class="row">
+      <div class="t rv"><span class="big">🍚</span><h3>Sada Dhikri</h3><p>The plain classic. Rice flour is kneaded with warm water, shaped by hand into rolls and steamed. It is soft, neutral and made to soak up chutney and curry.</p></div>
+      <div class="t rv"><span class="big">🥛</span><h3>Dudhma Muchheko Guliyo Dhikri</h3><p>Sweet dhikri crushed into milk, softened and mashed with sugar or jaggery. Its mild flavour makes it a favourite for children and festival mornings.</p></div>
+      <div class="t rv"><span class="big">🥜</span><h3>Dry Fruit Mix Dhikri</h3><p>Dhikri mixed with nuts, raisins and sesame, often with ghee and sweetener. A richer version prepared for guests and celebrations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOODS -->
+<section id="foods" class="light">
+  <div class="wrap">
+    <div class="head"><h2>Foods and drinks of the Tharu kitchen</h2><p>Tap any card to read more. Use the filters to browse by kind.</p></div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-f="all">All</button>
+      <button class="tab" data-f="main">Mains</button>
+      <button class="tab" data-f="side">Chutney &amp; Pickles</button>
+      <button class="tab" data-f="drink">Drinks</button>
+      <button class="tab" data-f="grain">Grains</button>
+    </div>
+    <div class="grid" id="foodGrid"></div>
+  </div>
+</section>
+
+<div class="zig"></div>
+
+<!-- ATTIRE -->
+<section id="attire" class="dark dots">
+  <div class="wrap">
+    <div class="head"><h2>Clothing and jewellery</h2><p>Tharu dress changes by region and community (Rana, Dangaura, Kathariya and others). These are the pieces most often described.</p></div>
+    <div class="cols">
+      <div class="panel rv"><h3>Women's clothing</h3><ul>
+        <li><b>Lehenga</b><span>A long gathered skirt, usually bright and often embroidered. Many varieties with different borders and colours.</span></li>
+        <li><b>Choliya</b><span>The fitted blouse worn with the lehenga, in contrasting colours and patterns.</span></li>
+        <li><b>Gunyu</b><span>A traditional wrap-style garment worn by women.</span></li>
+        <li><b>Odhani</b><span>A shawl or head cloth worn over the outfit.</span></li>
+      </ul></div>
+      <div class="panel rv"><h3>Men's clothing</h3><ul>
+        <li><b>Dhoti</b><span>A white lower wrap, tied at the waist, practical for farm work.</span></li>
+        <li><b>Kotli</b><span>A short waistcoat or vest worn over a shirt, often for festivals.</span></li>
+        <li><b>Pagri / Topi</b><span>A turban or cap, worn for ceremonies and dance.</span></li>
+      </ul></div>
+      <div class="panel rv"><h3>Jewellery</h3><ul>
+        <li><b>Sutya</b><span>A heavy silver neck ornament worn by women.</span></li>
+        <li><b>Taunk</b><span>A traditional silver ornament; heavy silver pieces are a sign of family wealth.</span></li>
+        <li><b>Jhilmilya</b><span>Dangling decorative silver, named for its shimmering sound and shine.</span></li>
+        <li><b>Hasuli &amp; bangles</b><span>Rigid silver neckband and arm ornaments, passed down in families.</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOUSEHOLD -->
+<section id="home" class="light">
+  <div class="wrap">
+    <div class="head"><h2>Household crafts and tools</h2><p>Many everyday objects are woven from grass, reed and bamboo by Tharu women, who are especially known for their craft.</p></div>
+    <div class="cols">
+      <div class="panel rv"><h3>Woven and kitchen items</h3><ul>
+        <li><b>Dhakiya</b><span>A woven basket used to carry or store grains, vegetables and gifts.</span></li>
+        <li><b>Dilya</b><span>A small woven container, in the same tradition of hand-plaited grass and reed.</span></li>
+        <li><b>Helka</b><span>A traditional household item from the same woven craft tradition.</span></li>
+        <li><b>Suppa</b><span>A flat winnowing tray used to separate husks from rice and grain.</span></li>
+      </ul></div>
+      <div class="panel rv"><h3>Homes and art</h3><ul>
+        <li><b>Mud-wall houses</b><span>Long houses of clay and wood with thatch, kept cool in Terai summers.</span></li>
+        <li><b>Wall paintings</b><span>Women paint geometric and animal patterns on mud walls, especially around festivals.</span></li>
+        <li><b>Mauni grass craft</b><span>Coiled baskets and mats from grass, now sold as handicrafts.</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="zig"></div>
+
+<!-- FESTIVALS -->
+<section id="festivals" class="dark">
+  <div class="wrap">
+    <div class="head"><h2>Tradition and festivals</h2><p>Food is at the centre of nearly every Tharu gathering.</p></div>
+    <div class="fest">
+      <div class="rv"><h3>Maghi</h3><p>The Tharu new year, in mid-January. Families eat dhikri, ghonghi, fish and fresh rice drink, and dance Maghauta.</p><em>January</em></div>
+      <div class="rv"><h3>Atwari</h3><p>A festival on the first Sunday of Bhadra month, tied to rice farming and family rituals.</p><em>Bhadra</em></div>
+      <div class="rv"><h3>Jitiya</h3><p>Mothers fast for the wellbeing of their children and share special foods afterward.</p><em>Autumn</em></div>
+      <div class="rv"><h3>Holi &amp; Dashain</h3><p>Observed in Tharu style, with regional songs and local dishes.</p><em>Spring / Autumn</em></div>
+      <div class="rv"><h3>Sakhiya &amp; Lathi dance</h3><p>Community dances in which men and women perform in circles, with sticks and drums.</p><em>Dance</em></div>
+      <div class="rv"><h3>Bhuiyar &amp; Barka</h3><p>Villagers honour land and forest spirits, led by the community headman (Badghar).</p><em>Belief</em></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="zig"></div>
+<footer>
+  <div class="wrap"><b>Tharu Cultural Foods</b>A small guide to the food and traditions of the Tharu people of Nepal. Practices vary by region and family, so please check with Tharu elders and community sources.</div>
+</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box"><button class="x" aria-label="Close">×</button>
+    <div class="ic" id="mi"></div><h3 id="mt"></h3><div class="k" id="mk"></div><p id="md"></p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+$(function(){
+  var foods=[
+    {n:"Ghonghi",i:"🐌",c:"main",k:"Freshwater snail curry",d:"Snails from rice fields and ponds are cleaned, boiled and cooked with garlic, ginger, turmeric and chilli. It is among the best known Tharu dishes, eaten with rice, especially at Maghi."},
+    {n:"Sukeko Maccha ko Chatni",i:"🐟",c:"side",k:"Dried fish chutney",d:"Small river fish are sun-dried and ground or fried with tomato, chilli, garlic and herbs. It is the classic partner to dhikri, and also called sidhara in some areas."},
+    {n:"Aaluko Achar",i:"🥔",c:"side",k:"Potato pickle",d:"Boiled potatoes with sesame, timur or mustard oil, green chilli and lemon. It is tangy, spicy and served with dhikri or rice."},
+    {n:"Pork Meat and Sekuwa",i:"🍖",c:"main",k:"Roasted and curried pork",d:"Pork is cooked as a curry or skewered and roasted over a fire as sekuwa, with ginger, garlic and spices. It is a common feast dish."},
+    {n:"Musa ko Masu",i:"🐀",c:"main",k:"Field rat meat",d:"A traditional food among some Tharu communities, taken from rice fields during harvest. It is cooked as a spicy dry curry and eaten with chutney."},
+    {n:"Musa ko Chatni",i:"🌶️",c:"side",k:"Meat chutney",d:"A pounded, spicy chutney prepared with chilli, garlic and herbs to go alongside rice and drinks."},
+    {n:"Jaand ko Jhol",i:"🍲",c:"drink",k:"Rice beer soup",d:"A warm broth made with jaand (fermented rice drink) and spices. Eaten in cool weather and valued for its comforting taste."},
+    {n:"Jaand",i:"🍺",c:"drink",k:"Fermented rice beer",d:"A mildly alcoholic home brew of rice, millet or maize, fermented in clay pots with a traditional yeast starter (murcha). It is offered to guests and gods."},
+    {n:"Local Raksi",i:"🥃",c:"drink",k:"Distilled from kodo and makai",d:"Homemade spirit distilled from kodo (finger millet) or maize. Strength and flavour vary with the maker. It is used in rituals and at gatherings."},
+    {n:"Mahuwa",i:"🌼",c:"drink",k:"Flower liquor",d:"A traditional drink fermented and distilled from the sweet flowers of the mahuwa tree. It has a distinctive sweet, earthy aroma."},
+    {n:"Chamal",i:"🌾",c:"grain",k:"Rice, the staple grain",d:"Terai rice is the foundation of the Tharu diet: boiled, ground into flour for dhikri, or beaten and fermented."},
+    {n:"Kodo &amp; Makai",i:"🌽",c:"grain",k:"Millet and maize",d:"Hardy grains used for flatbreads, porridge and drinks like raksi. Fields of both fit the local seasons."},
+    {n:"Bagiya",i:"🥮",c:"main",k:"Steamed rice flour cake",d:"A sweet-and-savoury relative of dhikri, served at festivals. It is steamed in a pot, sometimes with sesame, jaggery or lentils."}
+  ];
+  var $g=$("#foodGrid");
+  $.each(foods,function(ix,f){
+    $g.append('<button class="card rv" data-c="'+f.c+'" data-i="'+ix+'"><span class="ic">'+f.i+'</span><h3>'+f.n+'</h3><p>'+f.k+'</p><span class="tag">Read more</span></button>');
+  });
+  $(".tab").on("click",function(){
+    var f=$(this).data("f");
+    $(".tab").removeClass("on");$(this).addClass("on");
+    $(".card").each(function(){$(this).toggleClass("hide",f!=="all"&&$(this).data("c")!==f)});
+  });
+  $g.on("click",".card",function(){
+    var f=foods[$(this).data("i")];
+    $("#mi").text(f.i);$("#mt").html(f.n);$("#mk").text(f.k);$("#md").text(f.d);
+    $("#modal").addClass("open");$(".box .x").focus();
+  });
+  function close(){$("#modal").removeClass("open")}
+  $("#modal").on("click",function(e){if(e.target===this||$(e.target).hasClass("x"))close()});
+  $(document).on("keydown",function(e){if(e.key==="Escape")close()});
+
+  $("#burger").on("click",function(){
+    var o=$("#menu").toggleClass("open").hasClass("open");$(this).attr("aria-expanded",o);
+  });
+  $("#menu a").on("click",function(){$("#menu").removeClass("open")});
+
+  // Scroll reveal and active nav
+  $("body").addClass("reveal-on");
+  function check(){
+    var y=$(window).scrollTop(),h=$(window).height();
+    $(".rv").each(function(){if($(this).offset().top<y+h-40)$(this).addClass("in")});
+    $("#menu a").each(function(){
+      var s=$($(this).attr("href"));
+      $(this).toggleClass("on",s.length&&s.offset().top<=y+120&&s.offset().top+s.outerHeight()>y+120);
+    });
+  }
+  $(window).on("scroll resize",check);check();
+});
+</script>
+</body>
+</html>
